@@ -1,0 +1,88 @@
+/* Tabla con bordes suaves y sombra */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Encabezado con fondo verde y texto blanco */
+thead tr {
+  background-color: #2e7d32;
+  color: white;
+  text-align: left;
+}
+
+/* Celdas con padding y borde inferior */
+th, td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Hover en filas */
+tbody tr:hover {
+  background-color: #f1f8e9;
+  cursor: pointer;
+}
+
+/* Imágenes con borde redondeado */
+td img {
+  border-radius: 6px;
+  width: 120px;
+  height: auto;
+}
+
+/* Botones con sombra y transiciones */
+.btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-editar {
+  background-color: #28a745;
+  margin-right: 6px;
+}
+
+.btn-editar:hover {
+  background-color: #218838;
+}
+
+.btn-eliminar {
+  background-color: #dc3545;
+}
+
+.btn-eliminar:hover {
+  background-color: #c82333;
+}
+
+/* Formulario alineado y con espacio */
+form div {
+  margin-bottom: 15px;
+}
+
+/* Inputs modernos */
+.forms {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+/* Botones de formulario */
+form button {
+  min-width: 100px;
+}
+
+/* Contenedor de tabla para scroll en pantallas pequeñas */
+.table-responsive {
+  overflow-x: auto;
+}

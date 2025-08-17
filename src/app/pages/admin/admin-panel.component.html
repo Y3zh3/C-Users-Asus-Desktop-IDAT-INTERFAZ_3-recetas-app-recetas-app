@@ -1,0 +1,170 @@
+<div class="admin-panel">
+  <div class="container-fluid py-4">
+    
+    <!-- Header del Panel Admin -->
+    <div class="admin-header mb-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h1 class="h2 mb-1">⚙️ Panel de Administración</h1>
+          <p class="text-muted" *ngIf="currentUser">
+            Bienvenido, {{ currentUser.name }}
+          </p>
+        </div>
+        <button class="btn btn-outline-primary" (click)="refreshStats()">
+          🔄 Actualizar Datos
+        </button>
+      </div>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="row mb-4">
+      <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stat-card bg-primary">
+          <div class="stat-content">
+            <div class="stat-icon">👥</div>
+            <div class="stat-details">
+              <div class="stat-number">{{ stats.totalUsers }}</div>
+              <div class="stat-label">Total Usuarios</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stat-card bg-success">
+          <div class="stat-content">
+            <div class="stat-icon">🍽️</div>
+            <div class="stat-details">
+              <div class="stat-number">{{ stats.totalRecipes }}</div>
+              <div class="stat-label">Total Recetas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stat-card bg-warning">
+          <div class="stat-content">
+            <div class="stat-icon">🛒</div>
+            <div class="stat-details">
+              <div class="stat-number">{{ stats.totalOrders }}</div>
+              <div class="stat-label">Pedidos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-xl-3 col-md-6 mb-4">
+        <div class="stat-card bg-info">
+          <div class="stat-content">
+            <div class="stat-icon">💰</div>
+            <div class="stat-details">
+              <div class="stat-number">S/.{{ stats.revenue }}</div>
+              <div class="stat-label">Ingresos</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      <!-- Panel de Gestión -->
+      <div class="col-lg-8 mb-4">
+        <div class="management-panel">
+          <h3 class="mb-4">🔧 Gestión del Sistema</h3>
+          
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <div class="management-card">
+                <div class="management-icon">👤</div>
+                <div class="management-content">
+                  <h5>Gestión de Usuarios</h5>
+                  <p class="text-muted">Administrar roles y permisos de usuarios</p>
+                  <button class="btn btn-primary btn-sm">Ver Usuarios</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <div class="management-card">
+                <div class="management-icon">🍽️</div>
+                <div class="management-content">
+                  <h5>Gestión de Recetas</h5>
+                  <p class="text-muted">Aprobar, editar y eliminar recetas</p>
+                  <button class="btn btn-success btn-sm">Ver Recetas</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <div class="management-card">
+                <div class="management-icon">🛒</div>
+                <div class="management-content">
+                  <h5>Gestión de Pedidos</h5>
+                  <p class="text-muted">Revisar y procesar pedidos</p>
+                  <button class="btn btn-warning btn-sm">Ver Pedidos</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+              <div class="management-card">
+                <div class="management-icon">📊</div>
+                <div class="management-content">
+                  <h5>Reportes</h5>
+                  <p class="text-muted">Generar reportes y análisis</p>
+                  <button class="btn btn-info btn-sm">Ver Reportes</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actividad Reciente -->
+      <div class="col-lg-4 mb-4">
+        <div class="activity-panel">
+          <h3 class="mb-4">📈 Actividad Reciente</h3>
+          
+          <div class="activity-list">
+            <div class="activity-item" *ngFor="let activity of recentActivity">
+              <div class="activity-icon">{{ activity.icon }}</div>
+              <div class="activity-content">
+                <p class="activity-message">{{ activity.message }}</p>
+                <small class="activity-time text-muted">{{ activity.time }}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acciones Rápidas -->
+    <div class="quick-actions mt-4">
+      <h3 class="mb-3">⚡ Acciones Rápidas</h3>
+      <div class="row">
+        <div class="col-md-3 mb-2">
+          <button class="btn btn-outline-primary w-100">
+            ➕ Nuevo Usuario
+          </button>
+        </div>
+        <div class="col-md-3 mb-2">
+          <button class="btn btn-outline-success w-100">
+            🍽️ Nueva Receta
+          </button>
+        </div>
+        <div class="col-md-3 mb-2">
+          <button class="btn btn-outline-warning w-100">
+            📧 Enviar Newsletter
+          </button>
+        </div>
+        <div class="col-md-3 mb-2">
+          <button class="btn btn-outline-info w-100">
+            🔧 Configuración
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

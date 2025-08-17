@@ -1,0 +1,27 @@
+.myTables{
+  padding-top: 40px;
+}
+
+
+.btn-editar {
+  background-color: #198754; 
+  color: white;
+  border: none;
+}
+
+.btn-editar:hover {
+  background-color: #157347; 
+  color: white;
+}
+
+
+.btn-eliminar {
+  background-color: #d84843; 
+  color: white;
+  border: none;
+}
+
+.btn-eliminar:hover {
+  background-color: rgb(175, 40, 30); 
+  color: white;
+}

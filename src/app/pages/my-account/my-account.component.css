@@ -1,0 +1,138 @@
+.account-header {
+  margin-bottom: 2rem;
+}
+
+.user-info-card,
+.permissions-card,
+.account-actions {
+  margin-bottom: 2rem;
+}
+
+.card {
+  border: none;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.card-header {
+  border-bottom: none;
+  padding: 1.5rem;
+}
+
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.user-avatar-large {
+  margin-bottom: 1rem;
+}
+
+.avatar-circle-large {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 2rem;
+  color: white;
+  margin: 0 auto;
+  border: 4px solid #f8f9fa;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.user-details h4 {
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+.user-details p {
+  margin-bottom: 0.5rem;
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.action-buttons {
+  margin: 2rem 0;
+}
+
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-lg {
+  padding: 12px 24px;
+  font-size: 1.1rem;
+}
+
+.session-info {
+  background-color: #f8f9fa;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+/* Iconos con Font Awesome fallback */
+.fas.fa-user::before { content: "👤"; }
+.fas.fa-envelope::before { content: "📧"; }
+.fas.fa-key::before { content: "🔑"; }
+.fas.fa-check::before { content: "✅"; }
+.fas.fa-book::before { content: "📚"; }
+.fas.fa-shopping-cart::before { content: "🛒"; }
+.fas.fa-plus::before { content: "➕"; }
+.fas.fa-cog::before { content: "⚙️"; }
+.fas.fa-user-edit::before { content: "✏️"; }
+.fas.fa-sign-out-alt::before { content: "🚪"; }
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .account-header h1 {
+    font-size: 2rem;
+  }
+  
+  .action-buttons {
+    text-align: center;
+  }
+  
+  .action-buttons .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .quick-links {
+    justify-content: center;
+  }
+  
+  .quick-links .btn {
+    flex: 1;
+    min-width: calc(50% - 0.25rem);
+  }
+}
+
+@media (max-width: 576px) {
+  .avatar-circle-large {
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+  }
+  
+  .quick-links .btn {
+    flex: 1;
+    min-width: 100%;
+  }
+}

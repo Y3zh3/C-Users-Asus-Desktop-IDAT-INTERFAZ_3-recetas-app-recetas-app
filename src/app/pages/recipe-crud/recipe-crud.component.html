@@ -1,0 +1,47 @@
+<h2 class="text-center">Gestión de Recetas</h2>
+
+<table class="table table-bordered">
+  <thead>
+    <tr class="table-dark">
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Descripción</th>
+      <th>Imagen</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let receta of recetas">
+      <td>{{ receta.id }}</td>
+      <td>{{ receta.nombre }}</td>
+      <td>{{ receta.descripcion }}</td>
+      <td><img [src]="receta.imagen" width="100" /></td>
+      <td>
+        <button class="btn btn-editar"(click)="editarReceta(receta)">Editar</button>
+        <button class="btn btn-eliminar" (click)="eliminarReceta(receta.id)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h3>{{ recetaEditando ? 'Editar Receta' : 'Agregar Nueva Receta' }}</h3>
+<form (ngSubmit)="guardarReceta()">
+  <div>
+    <input class="forms" [(ngModel)]="formulario.nombre" name="nombre" placeholder="Nombre" required />
+  </div>
+    <p></p>  
+  <div>
+    <input class="forms" [(ngModel)]="formulario.descripcion" name="descripcion" placeholder="Descripción" required />
+  </div>
+      <p></p>
+  <div>
+    <input class="forms" [(ngModel)]="formulario.imagen" name="imagen" placeholder="URL de imagen" required />
+  </div>
+  <div>
+    <p></p>
+    <button class="btn btn-editar" type="submit">{{ recetaEditando ? 'Actualizar' : 'Agregar' }}</button>
+    <button class="btn btn-eliminar" type="button" (click)="cancelarEdicion()" *ngIf="recetaEditando">Cancelar</button>
+  </div>
+</form>

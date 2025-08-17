@@ -1,0 +1,24 @@
+<div class="product-list">
+  <h2>🛍️ Productos de Cocina</h2>
+  
+  <div class="products-grid">
+    <div class="product-card" *ngFor="let product of products">
+      <div class="product-image">
+        <img [src]="product.image || 'assets/no-image.png'" [alt]="product.name">
+      </div>
+      
+      <div class="product-info">
+        <h3 class="product-name">{{ product.name }}</h3>
+        <p class="product-description">{{ product.description }}</p>
+        <div class="product-price">S/.{{ product.price.toFixed(2) }}</div>
+      </div>
+      
+      <div class="product-actions">
+        <button class="btn btn-primary add-to-cart-btn" 
+                (click)="addToCart(product)">
+          🛒 Agregar al Carrito
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+.perfil {
+  max-width: 400px;
+  margin: auto;
+  text-align: center;
+  padding: 1rem;
+  background-color: #fcefe6;
+  border-radius: 12px;
+}
+.perfil img {
+  border-radius: 100%;
+  margin-bottom: 1rem;
+}

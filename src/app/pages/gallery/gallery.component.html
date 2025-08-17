@@ -1,0 +1,11 @@
+<section class="gallery">
+  <h2>Recetas Populares</h2>
+  <br>  
+  <div class="cards">
+    <div class="card" *ngFor="let receta of recetas">
+      <img [src]="receta.imagen" [alt]="receta.nombre" />
+      <h3>{{ receta.nombre }}</h3>
+      <p>{{ receta.descripcion }}</p>
+    </div>
+  </div>
+</section>

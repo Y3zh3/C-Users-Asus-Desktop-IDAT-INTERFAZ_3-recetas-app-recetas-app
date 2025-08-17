@@ -1,0 +1,81 @@
+.unauthorized-content {
+  padding: 2rem;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  margin-top: 2rem;
+}
+
+.error-icon {
+  animation: shake 2s infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.current-role {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 1rem;
+  border-left: 4px solid #6c757d;
+}
+
+.role-explanation {
+  border: 1px solid #e9ecef;
+}
+
+.role-explanation ul li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.action-buttons {
+  margin: 2rem 0;
+}
+
+.btn {
+  border-radius: 8px;
+  padding: 12px 24px;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.help-text {
+  border-top: 1px solid #e9ecef;
+  padding-top: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .unauthorized-content {
+    padding: 1.5rem;
+    margin: 1rem;
+  }
+  
+  .display-4 {
+    font-size: 2rem;
+  }
+  
+  .action-buttons .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+  
+  .action-buttons .me-3 {
+    margin-right: 0 !important;
+  }
+}
+
+/* Font Awesome fallbacks */
+.fas.fa-ban::before { content: "🚫"; }
+.fas.fa-home::before { content: "🏠"; }
+.fas.fa-sign-in-alt::before { content: "🔑"; }

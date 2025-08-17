@@ -1,0 +1,47 @@
+<header class="navbar navbar-expand-lg px-4 py-3" style="background-color: #198754;">
+  <div class="container-fluid">
+<a class="navbar-brand" routerLink="/">
+  <img src="https://i.imgur.com/oEsWWiM.png" alt="Recetas Fáciles" height="40">
+</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+
+        <!-- Enlaces básicos - siempre visibles -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/">Inicio</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/recetas">Recetas</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/perfil">Conócenos</a>
+        </li>
+
+        <!-- Enlaces solo para usuarios autenticados -->
+        <ng-container *ngIf="isAuthenticated$ | async">
+
+          <!-- Para usuarios normales y superiores -->
+          <li class="nav-item" *ngIf="canAccess('shopping-cart')">
+            <a class="nav-link" routerLink="/productos">Productos</a>
+          </li>
+          <li class="nav-item" *ngIf="canAccess('shopping-cart')">
+            <a class="nav-link" routerLink="/carrito">🛒</a>
+          </li>
+
+
+
+        </ng-container>
+
+        <!-- Componente de usuario (login/logout) -->
+        <li class="nav-item">
+          <app-user-info></app-user-info>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</header>

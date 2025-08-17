@@ -1,0 +1,52 @@
+<div class="user-info-container">
+  <!-- Usuario no autenticado -->
+  <div *ngIf="!(isAuthenticated$ | async)" class="nav-item">
+    <a class="nav-link text-white" routerLink="/login">
+      🔑 Iniciar Sesión
+    </a>
+  </div>
+
+  <!-- Usuario autenticado -->
+  <div *ngIf="(currentUser$ | async) as user" class="user-menu">
+    <div class="user-display d-flex align-items-center text-white">
+      <div class="user-avatar me-2">
+        <div class="avatar-circle">
+          {{ user.name.charAt(0).toUpperCase() }}
+        </div>
+      </div>
+
+      <div class="user-details d-none d-md-block">
+        <div class="user-name">{{ user.name }}</div>
+        <span [class]="getRoleBadgeClass(user.role)" class="role-badge">
+          {{ getRoleDisplayName(user.role) }}
+        </span>
+      </div>
+
+      <div class="user-actions ms-3">
+        <a routerLink="/mi-cuenta" class="btn btn-sm btn-outline-light me-1" title="Mi Cuenta">
+          👤
+        </a>
+
+        <a *ngIf="canAccess('create-recipe')"
+           routerLink="/tables"
+           class="btn btn-sm btn-outline-light me-1"
+           title="Crear Receta">
+          ➕
+        </a>
+
+        <a *ngIf="canAccess('admin-panel')"
+           routerLink="/admin"
+           class="btn btn-sm btn-outline-warning me-1"
+           title="Panel Admin">
+          ⚙️
+        </a>
+
+        <button class="btn btn-sm btn-outline-danger"
+                (click)="logout()"
+                title="Cerrar Sesión">
+          🚪
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

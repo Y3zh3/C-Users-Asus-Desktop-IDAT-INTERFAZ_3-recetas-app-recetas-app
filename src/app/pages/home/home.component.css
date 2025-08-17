@@ -1,0 +1,89 @@
+.category-scroll {
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+  border-bottom: 4px solid #28a745; /* línea verde al final */
+  margin-bottom: 20px;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.category-item {
+  flex: 0 0 auto; /* evita que se encojan */
+  width: 100px;
+  text-align: center;
+  font-family: 'Arial', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.category-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #00a651; /* borde verde un poco más visible */
+  transition: transform 0.3s ease, border-color 0.3s ease;
+  margin: 0 auto 8px auto;
+  display: block;
+}
+
+.category-img:hover {
+  transform: scale(1.15);
+  border-color: #007a33;
+}
+
+/* Scrollbar personalizado */
+.category-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.category-scroll::-webkit-scrollbar-thumb {
+  background-color: #00a651;
+  border-radius: 4px;
+}
+/* Imagen del bloque grande (izquierda) */
+.tip-destacado img {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Ajustes generales del bloque grande */
+.tip-destacado {
+  min-height: 200px;
+  position: relative;
+}
+
+/* Imagen de los bloques pequeños (derecha) */
+.nota-pequeña img {
+  height: 120px;
+  object-fit: cover;
+  width: 100%;
+}
+
+/* Tamaño de texto más compacto */
+.nota-pequeña h5 {
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+/* Badge más pequeño */
+.nota-pequeña .badge {
+  font-size: 0.7rem;
+  z-index: 1;
+}
+
+/* Botón de corazón */
+.nota-pequeña .btn,
+.tip-destacado .btn {
+  z-index: 1;
+  font-size: 0.8rem;
+}
+.object-fit-cover {
+  object-fit: cover;
+  height: 100%;
+  min-height: 350px;
+}
